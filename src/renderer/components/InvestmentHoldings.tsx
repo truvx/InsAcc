@@ -159,23 +159,7 @@ export default function InvestmentHoldings({
       render: h => <span className="fw-600 text-xs"><CurrencyText value={h.totalInvested} currency={currency} /></span>,
     },
     {
-      key: 'unrealizedGain', header: 'Unrealized', sortable: true, numeric: true, width: '110px',
-      render: h => (
-        <span className={`text-xs fw-600 ${h.unrealizedGain >= 0 ? 'text-success' : 'text-danger'}`}>
-          {h.unrealizedGain >= 0 ? '+' : ''}<CurrencyText value={h.unrealizedGain} currency={currency} />
-        </span>
-      ),
-    },
-    {
-      key: 'growthPercent', header: 'Growth', sortable: true, numeric: true, width: '75px',
-      render: h => (
-        <Badge variant={h.growthPercent >= 0 ? 'success' : 'danger'}>
-          {h.growthPercent >= 0 ? '+' : ''}{h.growthPercent.toFixed(1)}%
-        </Badge>
-      ),
-    },
-    {
-      key: 'portfolioPercentage', header: 'Port %', sortable: true, numeric: true, width: '70px',
+      key: 'portfolioPercentage', header: 'Portfolio Invested Per Asset', sortable: true, numeric: true, width: '210px',
       render: h => <span className="text-xs text-secondary">{h.portfolioPercentage.toFixed(1)}%</span>,
     },
     {
