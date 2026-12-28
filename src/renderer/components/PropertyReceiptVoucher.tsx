@@ -22,7 +22,6 @@ import { useVoucherLifecycle, autoPostVoucher } from '../hooks/useVoucherLifecyc
 import VoucherStatusBadge from './design/VoucherStatusBadge'
 import VoucherDetailsModal from './design/VoucherDetailsModal'
 import ActionsMenu from './design/ActionsMenu'
-import { CurrencyText } from './design/CurrencyText'
 import AuditTrailModal from './design/AuditTrailModal'
 import { printVoucher } from '../utils/printVoucherHelper'
 import { exportVoucherToPDF } from '../utils/pdfVoucherHelper'
