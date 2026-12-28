@@ -1107,6 +1107,11 @@ function addPdfFooter(doc: any, generatedBy?: string) {
     doc.text(`Page ${i} of ${pageCount}`, pageWidth - 14, footerY, { align: 'right' })
   }
 }
+function getPdfSubtitle(subtitle?: string): string {
+  const value = (subtitle || '').trim()
+  return /^Exported\s+on\b/i.test(value) ? '' : value
+}
+
 function generatePdfCoverPage(doc: any, title: string, subtitle: string, periodLabel: string, currency: string, totalTxns?: number, moduleName?: string, generatedBy?: string): number {
   const actualGeneratedBy = generatedBy || (typeof localStorage !== 'undefined' ? localStorage.getItem('loggedInUser') : null) || 'User'
   const pageWidth = doc.internal.pageSize.getWidth()
@@ -1557,7 +1562,7 @@ export async function exportTableData(p: TableExportParams): Promise<string | nu
     let y = generatePdfCoverPage(
       doc, 
       p.title, 
-      p.subtitle || '', 
+      getPdfSubtitle(p.subtitle), 
       p.periodLabel || 'All Time', 
       p.currency || 'AED',
       p.rows.length,
@@ -1566,10 +1571,10 @@ export async function exportTableData(p: TableExportParams): Promise<string | nu
     )
 
     // Report Page — title already on cover page, only show subtitle if present
-    if (p.subtitle) {
+    if (getPdfSubtitle(p.subtitle)) {
       doc.setFontSize(13)
       doc.setTextColor(...getThemeColorArray())
-      doc.text(p.subtitle, 14, y)
+      doc.text(getPdfSubtitle(p.subtitle), 14, y)
     }
 
     autoTable(doc, {
